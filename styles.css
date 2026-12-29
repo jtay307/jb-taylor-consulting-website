@@ -85,6 +85,19 @@ h2 { font-size: clamp(2.1rem, 4.1vw, 3.55rem); letter-spacing: -.038em; }
 .footer-brand .brand-name small { color: #b8cfc0; }
 .footer-main p { color: #e0e9e5; font-size: .96rem; }
 .footer-legal { margin-top: 23px; padding-top: 14px; border-top: 1px solid #56756a; color: #c0d0cb; font-size: .82rem; }
+.footer-legal, .footer-privacy { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; }
+.footer-privacy button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+.analytics-notice { position: fixed; z-index: 2; right: 16px; bottom: 16px; width: min(365px, calc(100% - 32px)); padding: 17px 19px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); box-shadow: 0 6px 28px #10263822; font-size: .9rem; }
+.analytics-notice p + p { margin-top: 4px; }
+.analytics-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.analytics-actions .button { min-height: 44px; font-family: inherit; cursor: pointer; }
+.analytics-actions .button:focus-visible, .footer-privacy button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.analytics-actions .analytics-decline { background: var(--surface); color: var(--green); }
+.analytics-actions .analytics-decline:hover { background: var(--sage); }
+.privacy-page { max-width: 720px; padding-block: clamp(36px, 7vw, 75px); }
+.privacy-page h1 { margin-block: 20px 32px; font-size: clamp(2.4rem, 5vw, 4rem); }
+.privacy-page h2 { margin-block: 24px 9px; font-size: 1.6rem; }
+.privacy-page p + p { margin-top: 12px; }
 
 @media (max-width: 740px) {
   .hero-inner, .about-inner { grid-template-columns: 1fr; }
