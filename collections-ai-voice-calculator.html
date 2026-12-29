@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Voice Agent ROI Calculator for Collections | J.B. Taylor Consulting</title>
+<meta name="description" content="Free calculator for lenders: compare AI voice agent cost with your collectors, and see how small a drop in recovery would wipe out the savings.">
+<link rel="canonical" href="https://jbtaylorconsulting.com/collections-ai-voice-calculator.html">
+<link rel="stylesheet" href="styles.css?v=8639c893f6d7">
+<style>
+[id="main"] small { font-size: .86rem; color: var(--ink); }
+.calc-intro { padding-block: clamp(40px, 5vw, 64px) 32px; }
+.calc-intro h1 { font-size: clamp(2.1rem, 4.4vw, 3.55rem); }
+.calc-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start; padding-bottom: 64px; }
+.calc-form, .calc-results { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: clamp(20px, 3vw, 30px); }
+.calc-results { position: sticky; top: 20px; }
+.calc-form fieldset { border: 0; margin: 0 0 28px; padding: 0; min-width: 0; }
+.calc-form legend { font-family: var(--serif); font-size: 1.4rem; padding: 0; margin-bottom: 12px; }
+.field { display: grid; grid-template-columns: 1fr 130px; gap: 16px; align-items: center; margin-bottom: 12px; }
+.field small { display: block; }
+.field input { width: 100%; min-height: 44px; padding: 8px 10px; font: inherit; text-align: right; border: 1px solid #87928f; border-radius: 4px; background: #fff; color: var(--navy); font-variant-numeric: tabular-nums; }
+.field input:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+.field input[aria-invalid="true"] { border-color: #a3271b; border-width: 2px; }
+.calc-results h2 { font-size: 1.4rem; letter-spacing: 0; margin-bottom: 8px; }
+.net { font: 400 2.8rem/1.1 var(--serif); }
+.net.loss { color: #a3271b; }
+.net.gain { color: var(--green); }
+.calc-results dl { margin: 20px 0; }
+.calc-results dl div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); }
+.calc-results dd { margin: 0; font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+.article { border-top: 1px solid var(--line); background: var(--surface); padding-block: 20px 64px; }
+.article h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -.02em; margin: 40px 0 12px; }
+.article h3 { font-size: 1.25rem; margin: 22px 0 6px; }
+.article p, .article li { max-width: 42em; color: var(--ink); margin-bottom: 12px; }
+.article ul { padding-left: 22px; }
+.article .button { color: #fff; }
+@media (max-width: 860px) { .calc-layout { grid-template-columns: 1fr; } .calc-results { position: static; } }
+@media (max-width: 500px) { .field { grid-template-columns: 1fr 110px; } }
+</style>
+
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="header" id="top">
+  <div class="header-inner wrap">
+    <a class="brand" href="index.html" aria-label="J.B. Taylor Consulting home">
+      <span class="brand-name">J.B. Taylor<small>Consulting</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#results">Results</a>
+      <a href="index.html#about">About</a>
+      <a href="collections-ai-voice-calculator.html" aria-current="page">Calculator</a>
+      <a class="nav-contact" href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+
+<main id="main">
+<section class="calc-intro">
+  <div class="wrap">
+    <h1>AI voice agent ROI calculator for collections</h1>
+    <p class="intro">Most calculators stop at cost per minute. In collections, what matters just as much is whether customers still pay. This one shows how small a drop in recovery would erase the savings.</p>
+  </div>
+</section>
+
+<div class="wrap calc-layout">
+  <form class="calc-form" id="calc" onsubmit="return false">
+    <fieldset>
+      <legend>Your team today</legend>
+      <div class="field"><label for="calls">Connected calls per month</label><input id="calls" type="number" min="0" step="any" value="10000"></div>
+      <div class="field"><label for="aht">Minutes per call<small>Talk, hold and wrap-up</small></label><input id="aht" type="number" min="0" step="any" value="5"></div>
+      <div class="field"><label for="wage">Cost per collector hour ($)<small>Wages, benefits, seat, supervision</small></label><input id="wage" type="number" min="0" step="any" value="28"></div>
+      <div class="field"><label for="occ">Occupancy (%)<small>Share of paid time spent on calls</small></label><input id="occ" type="number" min="1" max="100" step="any" value="75"></div>
+      <div class="field"><label for="dollars">Dollars collected on these calls per month ($)</label><input id="dollars" type="number" min="0" step="any" value="750000"></div>
+    </fieldset>
+    <fieldset>
+      <legend>The AI proposal</legend>
+      <div class="field"><label for="share">Calls sent to AI first (%)</label><input id="share" type="number" min="0" max="100" step="any" value="40"></div>
+      <div class="field"><label for="contain">Of those, finished without a person (%)<small>Ask vendors how they define this</small></label><input id="contain" type="number" min="0" max="100" step="any" value="50"></div>
+      <div class="field"><label for="aimin">AI minutes per call</label><input id="aimin" type="number" min="0" step="any" value="3"></div>
+      <div class="field"><label for="rate">AI price per minute ($)<small>All in: voice, model, phone line</small></label><input id="rate" type="number" min="0" step="any" value="0.15"></div>
+      <div class="field"><label for="fee">Monthly platform fee ($)</label><input id="fee" type="number" min="0" step="any" value="2000"></div>
+      <div class="field"><label for="qa">Monthly QA and compliance review ($)</label><input id="qa" type="number" min="0" step="any" value="1500"></div>
+      <div class="field"><label for="setup">One-time setup ($)<small>Integration, scripts, legal review</small></label><input id="setup" type="number" min="0" step="any" value="25000"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Effect on recovery</legend>
+      <div class="field"><label for="change">Change in dollars collected on AI calls (%)<small>Use a minus sign for a drop</small></label><input id="change" type="number" min="-100" step="any" value="0"></div>
+    </fieldset>
+    <p><small>The starting numbers are placeholders, not benchmarks. Replace them with yours. Nothing you type leaves this page.</small></p>
+  </form>
+
+  <section class="calc-results" aria-live="polite" aria-atomic="true">
+    <h2>Monthly result</h2>
+    <p class="net" id="net"></p>
+    <dl>
+      <div><dt>Cost today</dt><dd id="r-base"></dd></div>
+      <div><dt>Cost with AI</dt><dd id="r-new"></dd></div>
+      <div><dt>Operating savings</dt><dd id="r-save"></dd></div>
+      <div><dt>Change in dollars collected</dt><dd id="r-rec"></dd></div>
+      <div><dt>Setup paid back in</dt><dd id="r-pay"></dd></div>
+      <div><dt>Break-even drop in recovery</dt><dd id="r-be"></dd></div>
+    </dl>
+    <p class="verdict" id="verdict"></p>
+  </section>
+</div>
+
+<article class="article"><div class="wrap">
+  <h2>How to read the break-even number</h2>
+  <p>The break-even drop is how far collections on AI-handled calls could fall before the monthly savings are gone. If it is a fraction of a percent, cost savings alone don't justify the project. You need evidence that recovery will hold or improve.</p>
+
+  <h2>What to ask a vendor before you trust the math</h2>
+  <h3>How do you define containment?</h3>
+  <p>A call that ends without a transfer isn't always a resolved call. The customer may have hung up. Ask for containment counted by payment made, arrangement set, or question answered.</p>
+  <h3>Do you report kept promises, or only promises?</h3>
+  <p>Promises to pay are easy to collect and easy to break. Compare the kept rate and the dollars received against a control group handled by your own collectors.</p>
+  <h3>What happens with disputes, hardship and requests to stop calling?</h3>
+  <p>Ask to hear recordings of each. Confirm how quickly the call reaches a person and how the request is recorded in your system.</p>
+  <h3>Is the price per minute all in?</h3>
+  <p>Quotes can leave out telephony, transcription, the language model or a monthly minimum. Put the full figure in the calculator.</p>
+
+  <h2>How the calculator works</h2>
+  <ul>
+    <li><strong>Collector cost per minute</strong> is the hourly cost divided by 60, then divided by occupancy.</li>
+    <li><strong>Cost with AI</strong> adds AI minutes, the platform fee, QA, calls that never go to AI, and calls AI passes to a person. Passed calls are charged at your full call length.</li>
+    <li><strong>Recovery</strong> assumes dollars are spread evenly across calls. If AI takes your easiest accounts, its share of dollars will differ.</li>
+    <li><strong>Savings</strong> assume you can actually reduce or redeploy collector hours. If staffing stays the same, the savings aren't cash.</li>
+  </ul>
+  <p>This is a planning tool, not legal or financial advice. Have counsel review consent, disclosure and call-frequency rules for your states before a pilot.</p>
+
+  <h2>Planning a pilot?</h2>
+  <p>I'm putting together a pilot kit for lenders: a vendor scorecard, a call review form and a 60-day test plan. If you'd use one, tell me what it should cover.</p>
+  <p><a class="button" href="mailto:justin@jbtaylorconsulting.com?subject=AI%20voice%20pilot%20kit">Email me about the kit</a></p>
+</div></article>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-main">
+      <a class="brand footer-brand" href="index.html" aria-label="J.B. Taylor Consulting home">
+        <span class="brand-name">J.B. Taylor<small>Consulting</small></span>
+      </a>
+      <p>Operations consulting for lenders and fintechs</p>
+    </div>
+    <p class="footer-legal">© <span id="year">2026</span> J.B. Taylor Consulting</p>
+  </div>
+</footer>
+
+
+<script>
+const ids = ['calls','aht','wage','occ','dollars','share','contain','aimin','rate','fee','qa','setup','change'];
+const $ = id => document.getElementById(id);
+const money = n => (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');
+
+function calculate(v) {
+  const perMin = v.wage / 60 / (v.occ / 100);
+  const share = v.share / 100;
+  const aiCalls = v.calls * share;
+  const base = v.calls * v.aht * perMin;
+  const passed = aiCalls * (1 - v.contain / 100);
+  const cost = (v.calls - aiCalls + passed) * v.aht * perMin + aiCalls * v.aimin * v.rate + v.fee + v.qa;
+  const savings = base - cost;
+  const aiDollars = v.dollars * share;
+  const recovery = aiDollars * v.change / 100;
+  const net = savings + recovery;
+  return { base, cost, savings, recovery, net,
+    payback: net > 0 ? v.setup / net : null,
+    breakeven: savings > 0 && aiDollars > 0 ? savings / aiDollars * 100 : null };
+}
+
+function render() {
+  const v = {};
+  let ok = true;
+  ids.forEach(id => {
+    const el = $(id), valid = el.value !== '' && el.checkValidity();
+    el.setAttribute('aria-invalid', String(!valid));
+    if (!valid) ok = false;
+    v[id] = Number(el.value);
+  });
+  if (!ok) {
+    $('net').textContent = '–';
+    $('net').className = 'net';
+    ['r-base','r-new','r-save','r-rec','r-pay','r-be'].forEach(id => $(id).textContent = '–');
+    $('verdict').textContent = 'Check the outlined field. It is empty or out of range.';
+    return;
+  }
+  const r = calculate(v);
+  $('net').textContent = money(r.net);
+  $('net').className = 'net ' + (r.net < 0 ? 'loss' : 'gain');
+  $('r-base').textContent = money(r.base);
+  $('r-new').textContent = money(r.cost);
+  $('r-save').textContent = money(r.savings);
+  $('r-rec').textContent = money(r.recovery);
+  $('r-pay').textContent = r.payback === null ? 'Never at this rate' : r.payback.toFixed(1) + ' months';
+  $('r-be').textContent = r.breakeven === null ? 'None' : r.breakeven.toFixed(2) + '%';
+  $('verdict').textContent = r.savings <= 0
+    ? 'AI costs more to run than it saves here. It only works if recovery goes up.'
+    : r.breakeven === null
+      ? 'Enter dollars collected and a share of calls sent to AI to see the break-even drop.'
+      : 'If collections on AI calls fall more than ' + r.breakeven.toFixed(2) + '%, the savings are gone.';
+}
+
+$('calc').addEventListener('input', render);
+$('year').textContent = new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
