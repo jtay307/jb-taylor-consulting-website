@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Reduce ACH Returns on Loan Payments | J.B. Taylor Consulting</title>
+  <meta name="description" content="How lenders can reduce ACH returns: read the return codes, fix due dates and account data, time retries, and stay under Nacha return rate limits.">
+  <link rel="canonical" href="https://jbtaylorconsulting.com/reduce-ach-returns-loan-payments.html">
+  <link rel="stylesheet" href="styles.css?v=49663f5ca66b">
+  <style>
+    .post { padding-block: clamp(40px, 5vw, 64px); }
+    .post > * { max-width: 44rem; }
+    .post h1 { max-width: 14em; font-size: clamp(2.2rem, 4.6vw, 3.8rem); }
+    .post h2 { margin: 44px 0 12px; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -.02em; }
+    .post h3 { margin: 26px 0 8px; font-size: 1.35rem; }
+    .post p, .post li { margin-bottom: 14px; color: var(--ink); font-size: 1.05rem; }
+    .post .intro { font-size: 1.2rem; }
+    .post .byline { margin-top: 16px; font-size: .95rem; }
+    .post ul, .post ol { margin: 0 0 14px; padding-left: 24px; }
+    .post .button { color: #fff; }
+    .table-scroll { overflow-x: auto; margin: 18px 0 22px; }
+    .table-scroll:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .post table { width: 100%; min-width: 30rem; border-collapse: collapse; }
+    .post th, .post td { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .callout { margin: 28px 0; padding: 4px 24px 12px; background: var(--sage); border: 1px solid var(--line); border-radius: 4px; }
+    .sources { margin-top: 48px; border-top: 1px solid var(--line); }
+    .sources h2 { margin-top: 28px; font-size: 1.35rem; letter-spacing: 0; }
+    .sources p, .sources li { font-size: .95rem; margin-bottom: 8px; }
+  </style>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"How to reduce ACH returns on loan payments","datePublished":"2026-12-28","author":{"@type":"Person","name":"Justin Taylor","url":"https://jbtaylorconsulting.com/#about"},"publisher":{"@type":"Organization","name":"J.B. Taylor Consulting","url":"https://jbtaylorconsulting.com/"},"mainEntityOfPage":"https://jbtaylorconsulting.com/reduce-ach-returns-loan-payments.html"}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header" id="top">
+    <div class="header-inner wrap">
+      <a class="brand" href="./" aria-label="J.B. Taylor Consulting home">
+        <span class="brand-name">J.B. Taylor<small>Consulting</small></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="./#services">Services</a>
+        <a href="./#about">About</a>
+        <a class="nav-contact" href="./#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post wrap">
+      <h1 id="headline">How to reduce ACH returns on loan payments</h1>
+      <p class="byline">By Justin Taylor · December 28, 2026</p>
+
+      <p class="intro">Start by sorting returns by reason code. Insufficient funds, bad account details, and unauthorized debits have different causes, and a fix for one does little for the others.</p>
+
+      <h2>Know which rate you need to bring down</h2>
+      <p>Nacha, which sets the rules for the ACH network, uses three return rate levels for debits. It measures them over the preceding 60 days or two calendar months.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Nacha return rate levels">
+        <table>
+          <thead><tr><th scope="col">Return type</th><th scope="col">Level</th><th scope="col">Codes counted</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Unauthorized</th><td>0.5%</td><td>R05, R07, R10, R11, R29, R51</td></tr>
+            <tr><th scope="row">Administrative</th><td>3%</td><td>R02, R03, R04</td></tr>
+            <tr><th scope="row">Overall</th><td>15%</td><td>All debit returns, including insufficient funds</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The unauthorized rate is the strictest. Going over it can require a plan to get back under the limit. Going over either of the other two can start an inquiry, but doesn’t automatically mean a violation. Your bank or processor may set tighter limits, so check your agreement.</p>
+
+      <h3>An example</h3>
+      <p>Say you sent 4,000 debits in the last 60 days and 480 came back. Of those, 400 were for insufficient funds, 62 had bad account details, and 18 were unauthorized.</p>
+      <ul>
+        <li>Overall: 480 ÷ 4,000 = 12%</li>
+        <li>Administrative: 62 ÷ 4,000 = 1.55%</li>
+        <li>Unauthorized: 18 ÷ 4,000 = 0.45%</li>
+      </ul>
+      <p>Insufficient funds is the biggest number, but the unauthorized rate is the urgent one. Three more unauthorized returns would put this lender over 0.5%.</p>
+
+      <h2>Match the fix to the return code</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Return codes and first fixes">
+        <table>
+          <thead><tr><th scope="col">Code</th><th scope="col">What happened</th><th scope="col">Look here first</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">R01, R09</th><td>Insufficient or uncollected funds</td><td>Due dates, reminders, retry timing</td></tr>
+            <tr><th scope="row">R02, R03, R04</th><td>Closed account, no account found, invalid number</td><td>Account validation, data entry</td></tr>
+            <tr><th scope="row">R07, R10</th><td>Authorization revoked or never given</td><td>Authorization wording, cancellation handling</td></tr>
+            <tr><th scope="row">R08</th><td>Borrower stopped the payment</td><td>Hardship options, contact before the due date</td></tr>
+            <tr><th scope="row">R11</th><td>Debit didn’t match the authorization</td><td>Wrong amount, wrong date, system changes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>1. Line up due dates with paydays</h2>
+      <p>A payment due two days before payday is likely to fail even when the borrower intends to pay. Ask for pay frequency and next pay date at origination, and set the due date from that. Then let borrowers change the date themselves before a payment fails.</p>
+      <p>To find the problem in your current portfolio, compare return rates by the number of days between the debit and the borrower’s payday. If the rate climbs as that gap grows, due dates are part of the cause.</p>
+
+      <h2>2. Remind borrowers while they can still act</h2>
+      <p>Send a reminder a few days ahead with the amount, the date, and a link to pay early, move the date, or ask for help. A reminder with no options only tells the borrower that a problem is coming.</p>
+
+      <h2>3. Validate accounts before the first debit</h2>
+      <p>For debits authorized online, Nacha requires account validation as part of fraud screening the first time you use an account number, and again when the number changes. The check needs to confirm that the account is open and can receive ACH entries.</p>
+      <p>Consider doing the same for account numbers taken by phone or from paper. Have agents read the number back, and block saving a routing number that fails its check digit.</p>
+
+      <h2>4. Retry with a reason, not on a schedule</h2>
+      <p>Under Nacha’s rules, a debit returned for insufficient or uncollected funds can be resubmitted up to two times within 180 days of the original settlement date. The amount and company details must stay the same, and the entry description must read “RETRY PYMT.”</p>
+      <p>That is a ceiling, not a plan. Retrying the next morning, when nothing in the account has changed, mostly produces another return and possibly another bank fee for the borrower. Time the retry to the next payday, and tell the borrower when it will happen.</p>
+      <p>Don’t resubmit a closed or invalid account. Get corrected details first.</p>
+
+      <div class="callout">
+        <h3>Some loans have a tighter limit</h3>
+        <p>For loans covered by the federal payday lending rule, a lender generally must stop after two failed attempts in a row for insufficient funds, unless the borrower gives a new, specific authorization. Other exceptions are narrow. Failures through a different payment channel count too.</p>
+        <p>The rule can reach installment loans that cost more than 36% a year when the lender can pull payments from the borrower’s account. In 2025 the CFPB said it wouldn’t prioritize enforcing these provisions, and in 2026 it announced plans to reconsider them. Have counsel confirm how the rule applies to your loans and where it stands today.</p>
+      </div>
+
+      <h2>5. Prevent unauthorized returns at signup</h2>
+      <p>Some “unauthorized” returns come from borrowers who agreed to the debit but didn’t recognize it. Three checks help:</p>
+      <ul>
+        <li><strong>Company name:</strong> use the name borrowers know, not a parent company or processor.</li>
+        <li><strong>Authorization:</strong> state the amount, dates, and how to cancel in plain language. Federal rules require written or electronic consent for recurring debits from consumer accounts, with a copy to the borrower.</li>
+        <li><strong>Changes:</strong> when the amount will differ from the last payment or the authorized amount, federal rules generally call for written notice at least 10 days before.</li>
+      </ul>
+      <p>Then make canceling easy. A borrower who can’t reach you to stop a payment may dispute it with the bank instead. Test how long it takes a cancellation request to reach the payment system, including requests made to collectors.</p>
+
+      <h2>6. Offer another way to pay</h2>
+      <p>Some borrowers will do better with a debit card, a text-to-pay link, or a payment they start themselves. Federal rules generally bar lenders from requiring recurring electronic debits as a condition of a consumer loan, so you need other options anyway. Compare return rates and cost by method before you steer borrowers toward one.</p>
+
+      <h2>What to do in the first 30 days</h2>
+      <ol>
+        <li><strong>Week 1:</strong> pull 60 days of debits and returns. Calculate all three rates.</li>
+        <li><strong>Week 2:</strong> break returns down by code, first payment or later payment, signup channel, and days from payday.</li>
+        <li><strong>Week 3:</strong> pick the largest cause you control. Read 20 of those accounts from signup to return.</li>
+        <li><strong>Week 4:</strong> change one thing for part of the portfolio and compare it with the rest.</li>
+      </ol>
+      <p>Track dollars collected and borrower complaints along with the return rate. You can lower returns by sending fewer debits, but that isn’t an improvement if fewer borrowers pay.</p>
+
+      <h2>Want a second set of eyes?</h2>
+      <p>I help lenders find what’s driving returns and fix it. See <a href="payment-processing-consulting.html">payment processing consulting</a> or <a href="collections-consulting.html">collections consulting</a>, or tell me what your return data shows.</p>
+      <p><a class="button" href="mailto:justin@jbtaylorconsulting.com?subject=ACH%20returns" data-analytics-event="contact_email_click">Email Justin</a></p>
+
+      <div class="sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>Retry rules: <a href="https://epcor.org/nycu-stories/january-april2021/the-rules-behind-reinitiated-entries.html">EPCOR on reinitiated entries</a> and <a href="https://www.increase.com/documentation/ach-returns">Increase on ACH returns</a></li>
+          <li>Account validation: <a href="https://www.mastercard.com/global/en/news-and-trends/Insights/2025/How-the-nacha-web-debit-rule-affects-your-organization.html">Mastercard on the Nacha WEB debit rule</a></li>
+          <li>Return rates: <a href="https://stripe.com/resources/more/high-risk-ach-processing">Stripe on Nacha return rate rules</a></li>
+          <li>Regulation E: <a href="https://www.law.cornell.edu/cfr/text/12/1005.10">12 CFR 1005.10, preauthorized transfers</a></li>
+          <li>Payday lending rule: <a href="https://www.law.cornell.edu/cfr/text/12/1041.3">12 CFR 1041.3, scope</a> and <a href="https://www.law.cornell.edu/cfr/text/12/1041.8">1041.8, payment attempts</a></li>
+          <li>CFPB status: <a href="https://bankingjournal.aba.com/2025/03/cfpb-will-not-enforce-small-dollar-rule/">2025 enforcement statement</a> and <a href="https://www.consumerfinancialserviceslawmonitor.com/2026/07/cfpb-releases-2026-regulatory-agenda-detailing-planned-rulemakings/">2026 regulatory agenda</a></li>
+        </ul>
+        <p>This article is general information, not legal advice. Rules change, so confirm requirements with your bank and counsel.</p>
+      </div>
+    </article>
+  </main>
+
+
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-main">
+        <a class="brand footer-brand" href="#top" aria-label="J.B. Taylor Consulting, back to top">
+          <span class="brand-name">J.B. Taylor<small>Consulting</small></span>
+        </a>
+        <p>Operations consulting for lenders and fintechs</p>
+      </div>
+      <div class="footer-legal">
+        <p>© <span id="year">2026</span> J.B. Taylor Consulting</p>
+        <div class="footer-privacy">
+          <a href="privacy.html">Privacy</a>
+          <button type="button" id="analytics-preferences" hidden>Analytics preferences</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <aside class="analytics-notice" id="analytics-notice" aria-labelledby="analytics-notice-title" hidden>
+    <p id="analytics-notice-title"><strong>Website analytics</strong></p>
+    <p>With your permission, Google Analytics measures visits and contact-link clicks. <a href="privacy.html">Privacy details</a></p>
+    <div class="analytics-actions">
+      <button class="button" id="analytics-allow" type="button">Allow analytics</button>
+      <button class="button analytics-decline" id="analytics-decline" type="button">Decline</button>
+    </div>
+  </aside>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="analytics.js" defer></script>
+</body>
+</html>
